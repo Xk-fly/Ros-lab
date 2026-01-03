@@ -1,0 +1,10 @@
+<launch>
+  <!-- (OPTIONAL) Put in the path to the dataset as a default value for the argument -->
+  <arg name="path_to_dataset" />
+
+  <node name="lab_5" pkg="lab_5" type="self_flow" output="screen">
+    <remap from="/images_topic" to="/camera/color/image_raw"/>
+  </node>
+  <node name="rosbag" pkg="rosbag" type="play" output="screen"
+  args="--clock $(arg path_to_dataset)  /tesse/left_cam/rgb/image_raw:=/camera/color/image_raw" />
+</launch>
